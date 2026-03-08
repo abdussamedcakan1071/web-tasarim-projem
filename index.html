@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WebAbdussamed</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f4f4f4;
+    color:#333;
+    transition:0.4s;
+    text-transform: capitalize;
+}
+
+#darkToggle{
+    display:none;
+}
+
+#darkToggle:checked ~ .site{
+    background:#1a1a1a;
+    color:#f4f4f4;
+}
+
+#darkToggle:checked ~ .site .card{
+    background:#333;
+    color:#fff;
+}
+
+#darkToggle:checked ~ .site nav{
+    background:#000;
+}
+
+#darkToggle:checked ~ .site section{
+    background:#000;
+}
+
+#darkToggle:checked ~ .site footer{
+    background:#000;
+}
+
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 10%;
+    background:#111;
+    color:white;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+nav h1{
+    font-size:24px;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+}
+
+nav ul li{
+    margin-left:20px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#00adb5;
+}
+
+
+#menuToggle{
+    display:none;
+}
+
+.menu-icon{
+    display:none;
+    font-size:28px;
+    cursor:pointer; 
+}
+
+@media(max-width:768px){
+    nav ul {
+        position:absolute;
+        right:0;
+        top:70px;
+        flex-direction:column;
+        background:#111;
+        width:200px;
+        display:none;
+        padding:20px;
+    }
+
+    #menuToggle:checked + ul{
+        display:flex;
+    }
+
+    .menu-icon{
+        display:block;
+    }
+}
+
+.hero{
+    height:60vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    background:linear-gradient(to right,#00adb5,#006d77);
+    color:white;
+    padding:20px;
+}
+
+.hero h2{
+    font-size:48px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    max-width:600px;
+    margin-bottom:20px;
+}
+
+.hero a{
+    padding:10px 20px;
+    background:#111;
+    color:white;
+    text-decoration:none;
+    transition:0.3s;
+    border-radius: 20px;
+}
+
+.hero a:hover{
+    background:white;
+    color:#111;
+    border-radius: 20px;
+}
+
+.services{ 
+    padding:80px 10%;
+    text-align:center;
+}
+
+.cards{
+    display:flex;
+    gap:20px;
+    margin-top:40px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    width:300px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.4s;
+
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    cursor: pointer;
+    box-shadow: 5px 5px 30px #00adb5;
+}
+
+
+.about{
+    padding:80px 10%;
+    background:#eee;
+    text-align:center; 
+}
+
+
+.contact{
+    padding:80px 10%;
+}
+
+.formiletişim{ text-align:center; margin-bottom:20px; }
+.hakkımızda{ margin-bottom:30px; }
+
+h1{ box-shadow: 0px 0px 15px white; border-radius: 10px; font-family:Arial sans-serif; cursor:pointer; }
+
+h1:hover{ cursor:pointer; transition: 0.9s;
+    background:linear-gradient(to right,#00adb5,#006d77); 
+    transition: 0.9s; box-shadow: 5px 5px 50px #00adb5;}
+
+form{
+    max-width:500px;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+
+}
+
+input,textarea,button{
+    padding:10px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius: 10px;
+}
+
+button{
+    padding:10px;
+    border:none;
+    background:#00adb5;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    opacity:0.8;
+}
+
+
+footer{
+    background:#111;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<input type="checkbox" id="darkToggle">
+
+<div class="site">
+
+<nav>
+<h1>WebPro/Abdussamed</h1>
+
+<label for="menuToggle" class="menu-icon">☰</label>
+<input type="checkbox" id="menuToggle">
+
+<ul>
+<li><a href="#hero">Ana Sayfa</a></li>
+<li><a href="#services">Hizmetler</a></li>
+<li><a href="#about">Hakkımızda</a></li>
+<li><a href="#contact">İletişim</a></li>
+<li><label for="darkToggle" style="cursor:pointer;">🌙</label></li>
+</ul>
+</nav>
+
+<section class="hero" id="hero">  
+<h2>🧑‍💻 <br> Modern Web Tasarımı</h2>
+<p>Profesyonel, hızlı ve mobil uyumlu web siteleri tasarlıyoruz</p>
+<a href="#services">Hizmetlerimiz</a>
+</section>
+
+<section class="services" id="services">
+<h2>Hizmetlerimiz</h2>
+<div class="cards">
+<div class="card">
+<h3>Web Tasarım</h3>
+<p>Modern ve responsive tasarımlar yapıyoruz</p>
+</div>
+<div class="card">
+<h3>SEO</h3>
+<p>Arama motorlarında üst sıralara çıkmanızı sağlıyoruz</p>
+</div>
+<div class="card">
+<h3>E-Ticaret</h3>
+<p>Online satış sistemleri kuruyoruz</p>
+</div>
+</div>
+</section>
+
+<section class="about" id="about">
+<h2 class="hakkımızda">Hakkımızda <br>ℹ️</h2>
+<p>WebPro Olarak Müşterilerimize En Kaliteli Çözümleri Sunuyoruz</p>
+</section>
+
+<section class="contact" id="contact">
+<h2 class="formiletişim">İletişim <br> 📝</h2>
+<form>
+<input type="text" placeholder="Ad Soyad" required>
+<input type="email" placeholder="e-posta" required>
+<textarea placeholder="Mesaj" required></textarea>
+<button type="submit">Gönder</button>
+</form>
+</section>
+
+<footer>
+<p>© 2026 WebPro/Abdussamed  | Tüm Hakları Saklıdır</p>
+</footer>
+
+</div>
+
+</body>
+</html>
